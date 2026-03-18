@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Generative Marketer — Prompt Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #2563eb;
+    --blue-light: #dbeafe;
+    --blue-dark: #1d4ed8;
+    --blue-50: #eff6ff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #fff;
+    color: var(--gray-800);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--gray-200);
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 18px;
+  }
+  .logo-text { font-size: 15px; font-weight: 600; color: var(--gray-900); line-height: 1.2; }
+  .logo-sub { font-size: 13px; font-weight: 400; color: var(--gray-500); }
+  .header-nav { display: flex; gap: 8px; }
+  .header-nav button {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-500);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all 0.15s;
+  }
+  .header-nav button:hover { color: var(--gray-800); background: var(--gray-50); }
+  .header-nav button.active {
+    color: var(--gray-900);
+    border-bottom: 2px solid var(--gray-900);
+    border-radius: 0;
+  }
+
+  /* HERO */
+  .hero {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 56px 32px 40px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--gray-500);
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-400);
+  }
+  .search-input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border: 1px solid var(--gray-200);
+    border-radius: 50px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--gray-50);
+    transition: all 0.2s;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--blue-light);
+  }
+  .search-input::placeholder { color: var(--gray-400); }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px 64px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* FILTERS */
+  .filters {
+    padding: 24px 0;
+  }
+  .filter-section {
+    margin-bottom: 24px;
+  }
+  .filter-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-400);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    padding: 6px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tag:hover { border-color: var(--blue); color: var(--blue); }
+  .tag.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+
+  /* PROMPT GRID */
+  .results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .results-count {
+    font-size: 13px;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+  .prompt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .prompt-card {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .prompt-card:hover {
+    border-color: var(--blue);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .prompt-card.selected {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px var(--blue-light);
+  }
+  .prompt-card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1.3;
+  }
+  .prompt-card-purpose {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .prompt-card-footer {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .prompt-card-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: var(--gray-100);
+    color: var(--gray-500);
+  }
+  .prompt-card-tag.cat {
+    background: var(--blue-50);
+    color: var(--blue);
+  }
+
+  /* CUSTOMIZER PANEL */
+  .customizer {
+    position: sticky;
+    top: 80px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    background: #fff;
+    overflow: hidden;
+  }
+  .customizer-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .customizer-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gray-900);
+  }
+  .customizer-close {
+    width: 28px; height: 28px;
+    border: none; background: var(--gray-100);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray-500);
+    font-size: 16px;
+    transition: all 0.15s;
+  }
+  .customizer-close:hover { background: var(--gray-200); }
+
+  .customizer-body { padding: 24px; }
+
+  .base-prompt {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+
+  .context-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 16px;
+  }
+
+  .field-group {
+    margin-bottom: 16px;
+  }
+  .field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+  }
+  .field-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.15s;
+  }
+  .field-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-light);
+  }
+  .field-input::placeholder { color: var(--gray-400); }
+  .field-hint {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-top: 4px;
+  }
+
+  .generate-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 8px;
+  }
+  .generate-btn:hover { background: var(--blue-dark); }
+  .generate-btn:disabled {
+    background: var(--gray-300);
+    cursor: not-allowed;
+  }
+
+  .customized-output {
+    margin-top: 20px;
+    border-top: 1px solid var(--gray-200);
+    padding-top: 20px;
+  }
+  .output-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 10px;
+  }
+  .output-box {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    font-size: 14px;
+    color: var(--gray-700);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    min-height: 80px;
+  }
+  .copy-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    border: 1px solid var(--gray-200);
+    background: #fff;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gray-600);
+    transition: all 0.15s;
+    margin-left: auto;
+  }
+  .copy-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--gray-400);
+  }
+  .empty-state svg { margin-bottom: 16px; }
+  .empty-state h4 { font-size: 15px; font-weight: 500; color: var(--gray-500); margin-bottom: 6px; }
+  .empty-state p { font-size: 13px; }
+
+  .loading-spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .error-msg {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: #dc2626;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray-400);
+    grid-column: 1 / -1;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .customizer { position: static; }
+    .header-inner { padding: 12px 16px; }
+    .hero { padding: 32px 16px 24px; }
+    .hero h1 { font-size: 28px; }
+    .main { padding: 0 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">G</div>
+      <div>
+        <div class="logo-text">The Generative Marketer</div>
+        <div class="logo-sub">Prompt Hub</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <button class="active">Library</button>
+      <button onclick="document.getElementById('favorites-coming-soon').style.display='block'; setTimeout(()=>document.getElementById('favorites-coming-soon').style.display='none',2000)">Favorites</button>
+      <span id="favorites-coming-soon" style="display:none;font-size:12px;color:var(--gray-400);align-self:center;">Coming soon</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Find Your Prompt</h1>
+  <p>Search 250+ curated prompts from The Generative Marketer newsletter. Click any prompt to customize it for your needs.</p>
+  <div class="search-wrap">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input class="search-input" type="text" id="searchInput" placeholder="Search prompts... (e.g. meeting recap, SEO, email)" autocomplete="off">
+  </div>
+</section>
+
+<div class="main">
+  <div class="left-col">
+    <div class="filters">
+      <div class="filter-section">
+        <div class="filter-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          By Category
+        </div>
+        <div class="filter-tags" id="categoryFilters"></div>
+      </div>
+    </div>
+
+    <div class="results-header">
+      <span class="results-count" id="resultsCount"></span>
+    </div>
+    <div class="prompt-grid" id="promptGrid"></div>
+  </div>
+
+  <div class="customizer" id="customizer">
+    <div class="customizer-header">
+      <h3>Dynamic Prompt Customizer</h3>
+      <button class="customizer-close" id="customizerClose">&times;</button>
+    </div>
+    <div class="customizer-body" id="customizerBody">
+      <div class="empty-state" id="emptyState">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-300)" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <h4>Select a prompt to customize</h4>
+        <p>Click any prompt card on the left to load it here and personalize it for your use case.</p>
+      </div>
+      <div id="customizerContent" style="display:none;">
+        <div class="field-label">Base Prompt</div>
+        <div class="base-prompt" id="basePrompt"></div>
+        <div class="context-label">Your Context</div>
+        <div class="field-group">
+          <div class="field-label">My Role</div>
+          <input class="field-input" type="text" id="fieldRole" placeholder="e.g. Marketing Manager">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Target Audience</div>
+          <input class="field-input" type="text" id="fieldAudience" placeholder="e.g. SaaS decision-makers">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Topic / Product</div>
+          <input class="field-input" type="text" id="fieldTopic" placeholder="e.g. AI-powered analytics dashboard">
+          <div class="field-hint">Keep it high-level. Please don't paste confidential data here.</div>
+        </div>
+        <div class="field-group">
+          <div class="field-label">Desired Tone</div>
+          <input class="field-input" type="text" id="fieldTone" placeholder="e.g. Confident and forward-thinking">
+        </div>
+        <button class="generate-btn" id="generateBtn" onclick="generateCustomized()">Generate Customized Prompt</button>
+        <div id="errorMsg" class="error-msg" style="display:none;"></div>
+        <div class="customized-output" id="outputSection" style="display:none;">
+          <div class="output-label">Customized Prompt</div>
+          <div class="output-box" id="outputBox"></div>
+          <button class="copy-btn" onclick="copyOutput()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy to Clipboard
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROMPTS = [{"category": "Content Creation & Repurposing", "issue": "21", "name": "Talking Points Extraction", "purpose": "Extract key talking points from an asset for presentations or briefings", "promptText": "Review this [ASSET] and pull out the relevant talking points I should know to do a briefing or presentation. [INSERT TEXT OR LINK]"}, {"category": "Content Creation & Repurposing", "issue": "21", "name": "Interview Q&A Generator", "purpose": "Generate interview questions and answers based on content review", "promptText": "Review this [ASSET] and write a series of interview questions and answers based on the content. [INSERT TEXT OR LINK]"}, {"category": "Content Creation & Repurposing", "issue": "21", "name": "Pros/Cons with Objection Handling", "purpose": "Create pros/cons list and objection handling responses", "promptText": "Review this [ASSET] and generate a list of pros and cons based on the content. Then, write me reasons why someone should reconsider the cons so that I can use them for objection handling. [INSERT TEXT OR LINK]"}, {"category": "Content Creation & Repurposing", "issue": "22", "name": "Asset Repurposing Brainstorm", "purpose": "Brainstorm content repurposing ideas", "promptText": "I would like to brainstorm ways to turn the following [ASSET] into different marketing assets. What do you recommend? [INSERT LINK]"}, {"category": "Content Creation & Repurposing", "issue": "22", "name": "Asset Conversion", "purpose": "Convert existing asset into a selected format", "promptText": "I like [FAVORITE IDEA]. Turn the original [ASSET] into [FAVORITE IDEA]"}, {"category": "Content Creation & Repurposing", "issue": "22", "name": "Complementary Asset Suggestions", "purpose": "Identify complementary marketing assets", "promptText": "Suggest other assets that should go along with this [ASSET]. Be sure they discuss the key points of the original assets."}, {"category": "Content Creation & Repurposing", "issue": "31", "name": "Feature Highlights", "purpose": "Turn product notes into marketing messages", "promptText": "Convert these notes about our product's features into an engaging marketing message that emphasizes its unique selling points: [INSERT NOTES]"}, {"category": "Content Creation & Repurposing", "issue": "31", "name": "Pain Point Solution", "purpose": "Create solution-focused content from customer pain points", "promptText": "Transform these notes on customer challenges into marketing content that showcases how our product solves these issues: [INSERT NOTES]"}, {"category": "Content Creation & Repurposing", "issue": "31", "name": "Emotional Narrative", "purpose": "Create emotionally compelling narrative content", "promptText": "Use these notes to craft a narrative that connects emotionally with our audience, telling a story about how our product can impact their lives: [INSERT NOTES]"}, {"category": "Content Creation & Repurposing", "issue": "31", "name": "Benefits Focus", "purpose": "Convert technical features to customer benefits", "promptText": "Rewrite these technical notes to focus on the benefits these features bring to the customer, making the content more relatable and persuasive: [INSERT NOTES]"}, {"category": "Content Creation & Repurposing", "issue": "31", "name": "Testimonial Integration", "purpose": "Incorporate social proof into marketing", "promptText": "Integrate customer testimonials from these notes into our marketing content to build trust and credibility: [INSERT NOTES]"}, {"category": "Content Creation & Repurposing", "issue": "31", "name": "Competitive Differentiation", "purpose": "Create competitive differentiation content", "promptText": "Use these notes to develop content that clearly communicates how our product stands out from competitors: [INSERT NOTES]"}, {"category": "Content Creation & Repurposing", "issue": "31", "name": "Platform Adaptation", "purpose": "Repurpose content for multiple platforms", "promptText": "Adapt these notes into customized content suitable for different marketing platforms such as social media, email, or our website: [INSERT NOTES]"}, {"category": "Content Creation & Repurposing", "issue": "32", "name": "Speech to Article", "purpose": "Convert speech or notes to polished article draft", "promptText": "Turn this text into an article draft that's enticing to an audience of [PERSONA]: [INSERT TEXT]"}, {"category": "Content Creation & Repurposing", "issue": "32", "name": "Speaker Notes Creator", "purpose": "Create speaker notes from transcribed text", "promptText": "Convert this text into speaker notes. The tone should be engaging and conversational and should include a compelling introduction and a strong call to action at the end: [INSERT TEXT]"}, {"category": "Content Creation & Repurposing", "issue": "32", "name": "Presentation Outline", "purpose": "Convert text to presentation outline structure", "promptText": "Turn this text into an outline for a PowerPoint presentation. Please include slide titles and bullet points for the main ideas and supporting points on each slide: [INSERT TEXT]"}, {"category": "Content Creation & Repurposing", "issue": "73", "name": "FAQ Creator", "purpose": "Create FAQs from existing content", "promptText": "Extract all relevant information from this [asset type] then create an FAQ based on it: [copy and paste data or attach document]"}, {"category": "Content Creation & Repurposing", "issue": "73", "name": "Data to Briefing", "purpose": "Turn data into briefing documents", "promptText": "Transform this [data type] into a comprehensive briefing document that highlights key insights, trends, and recommendations: [copy and paste data or attach document]"}, {"category": "Content Creation & Repurposing", "issue": "73", "name": "Training Materials", "purpose": "Develop training materials from content", "promptText": "Review this [asset type] and turn it into instructional content: [copy and paste data or attach document]"}, {"category": "Content Creation & Repurposing", "issue": "76", "name": "Fill-in-the-Blanks Template", "purpose": "Generate various content types flexibly", "promptText": "I want to create a [ASSET TYPE]. Key points I want to cover are: [INSERT KEY POINTS] Please turn this information into [DESCRIPTION OF ASSET]. [If uploading a reference doc] Use the attached doc to inform your work."}, {"category": "Content Creation & Repurposing", "issue": "83", "name": "Case Study Generator", "purpose": "Document AI chat sessions as case studies", "promptText": "Based on our entire conversation, please create a detailed case study documenting all the key steps, insights, and decisions we made during this process. The case study should include: 1. Objective: A clear description of the goal we aimed to achieve. 2. Methodology: A detailed breakdown of the prompts I used, the chatbot's responses, and any iterations or adjustments I made. 3. Results: A summary of the final outcomes and how they align with the initial objective. 4. Reproducibility: A step-by-step guide that includes all exact prompts and actions required to recreate the same process. 5. Lessons Learned: Key takeaways or insights from the process that could be valuable for similar future projects."}, {"category": "Optimization & Iteration", "issue": "33", "name": "Recursive Headline Improvement", "purpose": "Iteratively optimize headlines", "promptText": "Recursively improve the following blog post headline: [INSERT TEXT]"}, {"category": "Optimization & Iteration", "issue": "33", "name": "Recursive Email Subject", "purpose": "Iteratively optimize email subject lines", "promptText": "Recursively improve the following email subject line: [INSERT TEXT]"}, {"category": "Optimization & Iteration", "issue": "33", "name": "Recursive Ad Copy", "purpose": "Iteratively optimize ad copy", "promptText": "Recursively improve the following ad copy: [INSERT TEXT]"}, {"category": "Optimization & Iteration", "issue": "28", "name": "Slide Text Optimization", "purpose": "Optimize presentation slide text through iteration", "promptText": "Extract all text from the presentation slide in this image, then rewrite it for clarity. [Then iterate with:] make it shorter, remove jargon, rewrite for an audience of c-level executives"}, {"category": "Optimization & Iteration", "issue": "77", "name": "Audience-First Rewrite", "purpose": "Rewrite content focused on target audience needs", "promptText": "The following text is [describe asset]. Based on your analysis, please rewrite this text so that it's more focused on what my audience needs."}, {"category": "Optimization & Iteration", "issue": "134", "name": "BLUF Converter", "purpose": "Rewrite with Bottom Line Up Front format", "promptText": "Read this draft, then rewrite it using the 'BLUF' (Bottom Line Up Front) format. The first sentence must contain the 'Ask' or the 'Decision' required. Then provide context in 3 bullet points maximum. Cut everything else. Then, rewrite the original text using this structure as the new outline."}, {"category": "Research & Analysis", "issue": "26", "name": "Latest Developments", "purpose": "Get overview of latest developments in a topic", "promptText": "Provide a summary of the latest developments in [TOPIC/INDUSTRY] in the past [TIMEFRAME]."}, {"category": "Research & Analysis", "issue": "26", "name": "Market Trends", "purpose": "Summarize market trends", "promptText": "Provide a summary of recent market trends in [TOPIC/INDUSTRY]."}, {"category": "Research & Analysis", "issue": "26", "name": "SWOT Analysis", "purpose": "Create competitive SWOT analysis", "promptText": "Provide a competitive analysis of [TOPIC/INDUSTRY] in table format, focusing on strengths, weaknesses, opportunities, and threats."}, {"category": "Research & Analysis", "issue": "26", "name": "Expert Opinions", "purpose": "Aggregate expert opinions on topic", "promptText": "Summarize the opinions and insights from industry experts and insiders regarding the future of [TOPIC/INDUSTRY]."}, {"category": "Research & Analysis", "issue": "26", "name": "Search Trend Summary (Bard)", "purpose": "Get data-driven search trend summaries", "promptText": "Provide a summary of recent search trends on [TOPIC/INDUSTRY] in the past [TIMEFRAME]. Please use data from relevant Google apps such as Google Trends, Google search, and Google Keyword Planner to inform your answer."}, {"category": "Research & Analysis", "issue": "26", "name": "SEO Content Ideas (Bard)", "purpose": "Generate SEO-optimized content ideas based on trends", "promptText": "Based on recent search trends on [TOPIC/INDUSTRY] in the past [TIMEFRAME], suggest content ideas optimized for SEO. Please use data from relevant Google apps such as Google Trends, Google search, and Google Keyword Planner to inform your answer."}, {"category": "Research & Analysis", "issue": "34", "name": "Concept Comparison", "purpose": "Compare concepts for deeper understanding", "promptText": "I'm learning about [TOPIC]. Compare this concept to [OTHER TOPIC]. What are the key similarities and differences?"}, {"category": "Research & Analysis", "issue": "34", "name": "Illustrative Examples", "purpose": "Find examples for learning", "promptText": "What are some examples of [TOPIC] that will grow my knowledge of the concept and illustrate what it looks like?"}, {"category": "Research & Analysis", "issue": "34", "name": "Academic Critique", "purpose": "Prepare academic debate responses", "promptText": "You're a graduate student tasked with debating the criticisms of [TOPIC] in front of a professor. What are the criticisms and how would you debate them?"}, {"category": "Research & Analysis", "issue": "34", "name": "Historical Context", "purpose": "Understand historical context and evolution", "promptText": "What are the events that led to the development of [TOPIC]?"}, {"category": "Research & Analysis", "issue": "34", "name": "Knowledge Gap Finder", "purpose": "Identify gaps in research or writing", "promptText": "I wrote the following on [TOPIC]: [INSERT TEXT]. What details am I missing?"}, {"category": "Research & Analysis", "issue": "35", "name": "Obscure Trivia", "purpose": "Create obscure trivia questions", "promptText": "Find a very obscure fact about [TOPIC] (search the web if necessary), then make a trivia question about that fact. Wait for me to answer."}, {"category": "Keyword Research & SEO", "issue": "25", "name": "Related Keywords", "purpose": "Find related keywords for SEO", "promptText": "Given the main keyword [INSERT KEYWORD], generate a list of related keywords."}, {"category": "Keyword Research & SEO", "issue": "25", "name": "Long-tail Keywords", "purpose": "Identify long-tail keyword variations", "promptText": "Given the keyword [INSERT KEYWORD], generate a list of long-tail keywords."}, {"category": "Keyword Research & SEO", "issue": "25", "name": "Question Keywords", "purpose": "Discover question-based search queries", "promptText": "Given the keyword [INSERT KEYWORD], generate a list of questions that people might search for."}, {"category": "Keyword Research & SEO", "issue": "25", "name": "Keyword Table (Bard)", "purpose": "Generate keyword research with volume and competition", "promptText": "Create a table listing relevant keywords for [INSERT KEYWORD] along with their monthly search volume and competition level. Please reference Google Keyword Planner as part of your data analysis process."}, {"category": "Keyword Research & SEO", "issue": "25", "name": "Long-tail Table (Bard)", "purpose": "Create researched long-tail keyword lists with metrics", "promptText": "Given the main keyword [INSERT KEYWORD], create a table with a list of long-tail keywords along with their monthly search volume and competition level. Please reference Google Keyword Planner as part of your data analysis process."}, {"category": "Keyword Research & SEO", "issue": "25", "name": "Question Table (Bard)", "purpose": "Generate question-based keywords with research data", "promptText": "Given the main keyword [INSERT KEYWORD], create a table with a list of questions that people might search for. Please reference all relevant Google apps as part of your data collection and analysis, ex. Keyword Planner."}, {"category": "Keyword Research & SEO", "issue": "25", "name": "Audience Keyword Table (Bard)", "purpose": "Create audience-targeted keyword research", "promptText": "Given the main keyword [INSERT KEYWORD] and the audience [INSERT AUDIENCE], generate a table with a list of related keywords along with their monthly search volume and competition level. Please reference Google Keyword Planner as part of your data analysis process."}, {"category": "Audience Targeting", "issue": "27", "name": "Target Audience Analyzer", "purpose": "Identify target audience for content", "promptText": "Analyze this text and let me know what target audience you think it is most compelling to: [INSERT TEXT]"}, {"category": "Audience Targeting", "issue": "27", "name": "Segment Tailoring", "purpose": "Tailor content to specific audience segments", "promptText": "Analyze this text and suggest ways I can make this text more compelling to an audience of [SEGMENT]: [INSERT TEXT]"}, {"category": "Audience Targeting", "issue": "27", "name": "Persona Evaluation", "purpose": "Evaluate content against persona needs", "promptText": "Review this text and form an opinion whether it adequately speaks to the needs and challenges faced by [PERSONA] in [INDUSTRY]: [INSERT TEXT]"}, {"category": "Simulated Conversations", "issue": "24", "name": "Q&A Practice", "purpose": "Simulate Q&A practice sessions for presentations", "promptText": "I am doing a presentation next week on [TOPIC]. I expect there to be about 15 minutes of Q&A at the end of my presentation. I'd like to prepare for possible questions that might get asked and I'd like you to pretend to be my audience. Can you ask me some questions that might come up during a hypothetical Q&A on this topic? Please ask me 5 questions. Ask each question one by one, wait for me to answer, and critique each answer for me. When I'm done with my answer, proceed to the next question."}, {"category": "Simulated Conversations", "issue": "29", "name": "Expert Debate", "purpose": "Simulate expert debate on a topic", "promptText": "Stage a debate between [PERSONA 1] and [PERSONA 2] discussing the pros and cons of [TOPIC]."}, {"category": "Simulated Conversations", "issue": "29", "name": "Collaborative Brainstorming", "purpose": "Simulate collaborative brainstorming", "promptText": "Imagine a brainstorming session between [PERSONA 1] and [PERSONA 2] as they develop a groundbreaking campaign promoting [TOPIC]."}, {"category": "Simulated Conversations", "issue": "29", "name": "Mentor-Mentee Interaction", "purpose": "Generate mentor-mentee dialogue", "promptText": "Write a conversation where a veteran [PERSONA] mentors a younger expert, sharing wisdom and experiences on [TOPIC]."}, {"category": "Simulated Conversations", "issue": "29", "name": "Cross-Industry Exchange", "purpose": "Generate cross-industry knowledge exchange", "promptText": "Create a dialogue where an expert in [INDUSTRY 1] and one in [INDUSTRY 2] exchange innovative ideas on [TOPIC]."}, {"category": "Simulated Conversations", "issue": "29", "name": "Futuristic Forecast", "purpose": "Simulate futuristic predictions between personas", "promptText": "Conjure a discussion between [PERSONA 1] and [PERSONA 2] predicting the future of [TOPIC] in the next decade."}, {"category": "Prompt Engineering", "issue": "30", "name": "Creative Prompt Generator", "purpose": "Create optimized prompts for creative challenges", "promptText": "As a master prompt engineer, create a prompt for this scenario: I want to use generative AI to create [CREATIVE CHALLENGE, e.g., create a marketing campaign, story, concept, etc.]. Design a prompt that encapsulates all necessary elements and thematic ideas to guide the AI in generating a unique and engaging result."}, {"category": "Prompt Engineering", "issue": "30", "name": "Prompt Refiner", "purpose": "Refine and narrow overly broad prompts", "promptText": "You're a master prompt engineer. We have this prompt: [INSERT GENERIC PROMPT]. It's too broad and could lead to diverse interpretations. Help me narrow it down by asking me questions or suggesting elements to add that ensure I get a result that meets my needs."}, {"category": "Prompt Engineering", "issue": "30", "name": "Creative Enhancer", "purpose": "Enhance creative potential of basic prompts", "promptText": "As a master prompt engineer, your task is to take a basic prompt: [INSERT BASIC PROMPT]. Now, rework it to enhance its creative potential. How can you tweak or expand this prompt to inspire the AI to produce more imaginative, original, or unexpected results?"}, {"category": "Prompt Engineering", "issue": "80", "name": "Better Prompt Request", "purpose": "Get AI to write optimized prompts", "promptText": "Write a prompt to an LLM to help me [insert task]."}, {"category": "Meeting & Note Management", "issue": "37", "name": "Meeting Notes Extraction", "purpose": "Extract information from meeting notes", "promptText": "Extract all action items, decisions, and key takeaways from the following meeting notes: [INSERT NOTES]"}, {"category": "Meeting & Note Management", "issue": "37", "name": "Post-Meeting Email", "purpose": "Turn meeting notes into follow-up emails", "promptText": "Based on these meeting notes, draft a post-meeting email summarizing key decisions and next steps: [INSERT NOTES]"}, {"category": "Meeting & Note Management", "issue": "42", "name": "Transcript to Action Items", "purpose": "Extract action items from meeting transcripts", "promptText": "Review this meeting transcript and extract all action items with owners and deadlines: [INSERT TRANSCRIPT]"}, {"category": "Meeting & Note Management", "issue": "71", "name": "Executive Summary", "purpose": "Create executive summaries from documents", "promptText": "Summarize the following document into an executive summary, highlighting the main objectives, findings, and recommendations."}, {"category": "Meeting & Note Management", "issue": "71", "name": "Email Thread Summary", "purpose": "Summarize lengthy email chains", "promptText": "Summarize this email thread, outlining the main topics discussed and any decisions made."}, {"category": "Meeting & Note Management", "issue": "71", "name": "Complex Info Simplifier", "purpose": "Explain technical concepts simply", "promptText": "Explain the key concepts from this text in simple terms understandable to a broad audience."}, {"category": "Meeting & Note Management", "issue": "72", "name": "Data Point Extractor", "purpose": "Extract data points and statistics", "promptText": "Review this [data source] and identify any data points and statistics, listing them as bullet points: [insert text or attach doc]"}, {"category": "Meeting & Note Management", "issue": "72", "name": "Quote Identifier", "purpose": "Identify key quotes from interviews", "promptText": "Identify significant quotes or statements from this interview transcript: [insert text or attach doc]"}, {"category": "Meeting & Note Management", "issue": "72", "name": "Deadline Tracker", "purpose": "Extract deadlines and next steps", "promptText": "From the following meeting minutes, list all next steps along with responsible individuals and deadlines: [insert text or attach doc]"}, {"category": "Email & Communication", "issue": "81", "name": "Quick Reply", "purpose": "Draft quick replies to routine emails", "promptText": "Here is the text of an email I need to answer. Draft a succinct, polite, and professional reply that addresses any questions and provides clear next steps. Ensure the tone friendly yet efficient: [copy and paste email]"}, {"category": "Email & Communication", "issue": "81", "name": "Complex Inquiry Reply", "purpose": "Handle multi-question emails", "promptText": "I received an email with multiple questions. Based on the provided email text, break down the questions and draft a thorough response that includes clear explanations and next steps. The tone should be helpful, knowledgeable, and customer-focused: [copy and paste email]"}, {"category": "Email & Communication", "issue": "81", "name": "Follow-Up Email", "purpose": "Draft polite follow-up emails", "promptText": "I need to follow up someone who hasn't responded to my last email. Draft a firm yet polite follow-up email, referencing the previous request and asking for an update by [time frame]: [copy and paste previous email]"}, {"category": "Email & Communication", "issue": "81", "name": "Meeting Request", "purpose": "Draft meeting request emails", "promptText": "I just received the following email: \"[copy and paste email]\". I need to request a 30-minute meeting to discuss it. Draft a short, clear, and respectful meeting request email. Please include a few suggested time slots and a brief agenda."}, {"category": "Email & Communication", "issue": "81", "name": "Bulk Email Summary", "purpose": "Summarize multiple emails on a topic", "promptText": "I have several emails discussing [topic]. Here are the relevant excerpts: [paste or summarize each email's content, or copy and paste a full email chain]. Summarize the main topics, decisions, and outstanding questions raised across these emails. Then, draft a concise summary to clarify action items and next steps."}, {"category": "Customer Conversations", "issue": "75", "name": "Proposal Outline", "purpose": "Generate proposal outlines from transcripts", "promptText": "Based on the customer's requirements discussed in this transcript, create an outline for a proposal that addresses their needs: [copy and paste notes or transcript text here, or attach a doc]"}, {"category": "Customer Conversations", "issue": "75", "name": "CRM Template Extraction", "purpose": "Extract info for CRM templates", "promptText": "I need to extract key customer information from this transcript to enter in my CRM system. Here's an example of the template I need to follow: [copy and paste example]. Using this example, find the information I need from this data and output it in the same format: [copy and paste notes or transcript text here, or attach a doc]"}, {"category": "Customer Conversations", "issue": "75", "name": "Competitor Mentions", "purpose": "Identify competitor mentions in calls", "promptText": "This transcript is a recent conversation with a customer. Identify any mentions of competitors or competitive solutions in this transcript and summarize the context."}, {"category": "Customer Conversations", "issue": "75", "name": "Objection Handler", "purpose": "Identify objections and prepare responses", "promptText": "Review this transcript of a recent customer conversation and identify any objections or concerns the customer raised during the meeting, then suggest appropriate responses or solutions: [copy and paste notes or transcript text here, or attach a doc]"}, {"category": "Customer Conversations", "issue": "75", "name": "Technical Requirements", "purpose": "Summarize technical requirements from calls", "promptText": "This transcript is a recent conversation with a customer. Extract and summarize any technical requirements or specifications the customer mentioned: [copy and paste notes or transcript text here, or attach a doc]"}, {"category": "PDF & Document Synthesis", "issue": "82", "name": "PDF Acknowledgment", "purpose": "Start PDF analysis sessions", "promptText": "I will now upload a PDF. Please acknowledge when you've read it and then I'll ask my questions."}, {"category": "PDF & Document Synthesis", "issue": "82", "name": "Topline PDF Summary", "purpose": "Summarize PDF documents", "promptText": "I have uploaded a PDF. Please summarize it in a concise paragraph, focusing on the main objective, methods, findings, and conclusions."}, {"category": "PDF & Document Synthesis", "issue": "82", "name": "PDF Context", "purpose": "Understand problem PDF aims to solve", "promptText": "Using the uploaded PDF as your source, explain the problem it aims to solve and provide any relevant background in simple terms."}, {"category": "PDF & Document Synthesis", "issue": "82", "name": "Technical Translation", "purpose": "Translate technical jargon to plain language", "promptText": "Using the PDF as a reference, translate the technical jargon in the methods section into plain language for a non-technical audience."}, {"category": "PDF & Document Synthesis", "issue": "82", "name": "PDF Data Points", "purpose": "Find key metrics in PDFs", "promptText": "Based on the PDF provided, identify the key metrics and statistical tests used and summarize why they are important."}, {"category": "PDF & Document Synthesis", "issue": "82", "name": "PDF Outline", "purpose": "Create structured outline from PDF", "promptText": "Using the PDF I uploaded, create a structured outline of the paper's sections with one-sentence summaries for each."}, {"category": "PDF & Document Synthesis", "issue": "82", "name": "Bias Identifier", "purpose": "Identify biases in documents", "promptText": "Based on the PDF I provided, critique the authors' arguments, noting any biases or conflicts of interest."}, {"category": "PDF & Document Synthesis", "issue": "82", "name": "Study Aid Creator", "purpose": "Create FAQ study aids from PDFs", "promptText": "Using the PDF I uploaded, turn the main points into a comprehensive FAQ I can use to study from."}, {"category": "Data Analysis", "issue": "39", "name": "Spreadsheet Insights", "purpose": "Extract insights from spreadsheet data", "promptText": "Analyze this spreadsheet data and provide key insights, trends, and recommendations: [INSERT DATA]"}, {"category": "Data Analysis", "issue": "40", "name": "Excel Copilot Calculations", "purpose": "Use Copilot for Excel calculations", "promptText": "Calculate [specific metric] based on the data in this spreadsheet using Copilot."}, {"category": "Quality Assurance", "issue": "78", "name": "Checklist Technique", "purpose": "Ensure thorough AI responses with verification", "promptText": "Upon my entering a prompt, you are to make an evaluation checklist that is specific to that prompt and do so before answering the question. Then, after coming up with your answer, you are to independently use the checklist to verify that each aspect of my question has been answered by you. The checklist must consist solely of Yes or No items only. The checklist should be relevant and sensible. Make sure to show me the completed and confirmed checklist at the end of the answer to the question posed in the prompt. Do you understand these instructions?"}, {"category": "Quality Assurance", "issue": "78", "name": "Streamlined Checklist", "purpose": "Streamlined version of checklist technique", "promptText": "When I enter a prompt, create a succinct, specific evaluation checklist based on its requirements. Use only Yes/No items in the checklist, covering all necessary aspects while keeping it concise and relevant. After completing your answer to the prompt, review the checklist independently to verify that each item has been addressed. Ensure all items on the checklist are confirmed with a 'Yes' before presenting the completed checklist and answer to me. Do you understand?"}, {"category": "Delimited Prompts", "issue": "35", "name": "XML Delimiter Summary", "purpose": "Extract and summarize with delimiter formatting", "promptText": "Extract all relevant information from the text delimited by XML tags then summarize it in 3-5 bullet points max: <text>[INSERT TEXT]</text>"}, {"category": "Delimited Prompts", "issue": "35", "name": "Headline Evaluation", "purpose": "Evaluate and improve headlines using delimiters", "promptText": "You're a master copywriter. Below is an article summary and suggested headline. The summary should give the reader a good idea of the topic and the headline should be eye-catching and inspire people to click on the article. If the headline does not meet these criteria, suggest 5 alternatives. Summary: [INSERT SUMMARY] Headline: [INSERT HEADLINE]"}, {"category": "Delimited Prompts", "issue": "36", "name": "XML Query", "purpose": "Query text with XML delimiters", "promptText": "Based on the text delimited by XML tags, answer the following question: <text>[INSERT TEXT]</text> Question: [INSERT QUESTION]"}, {"category": "Redaction", "issue": "74", "name": "Simple Redaction", "purpose": "Redact specific words or phrases", "promptText": "You are an expert redactor. Review this text and redact [words or phrases] by replacing it with XXX: [insert text]"}, {"category": "Image Generation", "issue": "23", "name": "Text-to-Image Template", "purpose": "Generate images with specific parameters", "promptText": "Create a [asset] of a [subject] in the style of [style]. Consider adding: mood, color scheme, background elements, subject actions, lighting style, size/aspect ratio, camera view."}, {"category": "Image Generation", "issue": "27", "name": "Drawing to Digital", "purpose": "Convert hand drawings into digital artwork", "promptText": "Upload your image into ChatGPT Plus and use the following prompt: 'Create a DALL-E prompt that will turn this drawing into a digital rendering of the same image.' Copy the prompt it creates. Select DALL-E 3 and paste the prompt back into ChatGPT Plus."}, {"category": "Practical/Personal Use", "issue": "80", "name": "Grocery List Organizer", "purpose": "Organize shopping lists by store section", "promptText": "I have a grocery list, and I want to organize it by sections of a typical grocery store (e.g., produce, dairy, frozen foods, pantry items, etc.) so I can shop faster. Please group the items on my list into categories based on where they are typically found in a store. Here is my grocery list: [Insert your grocery list here] Organize it for me, and feel free to add any helpful tips for streamlining my shopping trip."}, {"category": "Practical/Personal Use", "issue": "36", "name": "20 Questions Game", "purpose": "Play interactive guessing game with AI", "promptText": "Let's play 20 questions. Think of something and I'll try to guess it. Ask me questions one at a time."}, {"category": "Prompt Frameworks", "issue": "60", "name": "RTF Framework", "purpose": "Role-Task-Format structure", "promptText": "ROLE: [You are a...] TASK: [Perform this action...] FORMAT: [Present in this format...]"}, {"category": "Prompt Frameworks", "issue": "60", "name": "TAG Framework", "purpose": "Task-Action-Goal structure", "promptText": "TASK: [Define the task] ACTION: [Specify the action] GOAL: [State the desired outcome]"}, {"category": "Prompt Frameworks", "issue": "64", "name": "APE Framework", "purpose": "Action-Purpose-Expectation", "promptText": "ACTION: [What to do] PURPOSE: [Why doing it] EXPECTATION: [What result looks like]"}, {"category": "Prompt Frameworks", "issue": "64", "name": "ERA Framework", "purpose": "Expectation-Role-Action", "promptText": "EXPECTATION: [Desired outcome] ROLE: [Who AI should be] ACTION: [Steps to take]"}, {"category": "Prompt Frameworks", "issue": "66", "name": "BAB Framework", "purpose": "Before-After-Bridge", "promptText": "BEFORE: [Current state] AFTER: [Desired state] BRIDGE: [How to get there]"}, {"category": "Prompt Frameworks", "issue": "66", "name": "RACE Framework", "purpose": "Role-Action-Context-Expectation", "promptText": "ROLE: [AI role] ACTION: [Required action] CONTEXT: [Background info] EXPECTATION: [Output format]"}, {"category": "Prompt Frameworks", "issue": "67", "name": "RISE Framework", "purpose": "Role-Input-Steps-Expectation", "promptText": "ROLE: [Define role] INPUT: [Provide content] STEPS: [List process] EXPECTATION: [Describe output]"}, {"category": "Prompt Frameworks", "issue": "68", "name": "STAR Framework", "purpose": "Situation-Task-Action-Result", "promptText": "SITUATION: [Context] TASK: [What needs doing] ACTION: [Steps taken] RESULT: [Expected outcome]"}, {"category": "Prompt Frameworks", "issue": "68", "name": "CARE Framework", "purpose": "Context-Action-Result-Example", "promptText": "CONTEXT: [Background] ACTION: [What to do] RESULT: [Expected output] EXAMPLE: [Show sample]"}, {"category": "Meeting & Note Management", "issue": "41", "name": "Email Chain Extraction", "purpose": "Quickly get up to speed on a forwarded email chain", "promptText": "Extract the key points from this email chain, including who said what, any decisions made, and any action items: [PASTE EMAIL CHAIN]"}, {"category": "Content Creation & Repurposing", "issue": "44", "name": "Google Search Ad Writer", "purpose": "Write Google search ads from an asset with proper character limits", "promptText": "Extract all relevant data from this [ASSET TYPE] on [TOPIC] then write 10 Google search ads. Follow this format exactly: Headline 1 (30 characters), Headline 2 (30 characters), Headline 3 (30 characters), Description 1 (90 characters), Description 2 (90 characters)."}, {"category": "Research & Analysis", "issue": "47", "name": "YouTube Video Summary", "purpose": "Summarize YouTube videos using Copilot", "promptText": "Summarize this video in bullet points. What topics should I further research based on this video?"}, {"category": "Research & Analysis", "issue": "48", "name": "Research Sidebar", "purpose": "Use Copilot sidebar as research tool while reading", "promptText": "Summarize the key points of this document. What does [SPECIFIC TERM/CONCEPT] mean? Explain this concept in terms a twelfth grader could understand."}, {"category": "Research & Analysis", "issue": "48", "name": "Data Verification", "purpose": "Verify data against other sources", "promptText": "How does this data compare to other sources on the web? Suggest questions about this document I should ask."}, {"category": "PDF & Document Synthesis", "issue": "50", "name": "Multi-Model PDF Summary", "purpose": "Use multiple AI models for richer document summaries", "promptText": "Extract all relevant details from this document then summarize in bullet points. [After getting second model summary:] Here is a different summary of this same document. Using this information, create a comprehensive combined summary."}, {"category": "Content Creation & Repurposing", "issue": "51", "name": "Presentation Prep", "purpose": "Generate speaker notes and audience questions for a presentation", "promptText": "I'm doing a presentation on [TOPIC]. Attached is a slide from that presentation. Generate speaker notes for this slide. What questions might the audience ask?"}, {"category": "Simulated Conversations", "issue": "52", "name": "Voice Presentation Practice", "purpose": "Practice presentations with voice-enabled AI", "promptText": "I'm going to practice a presentation. Listen to my delivery and provide feedback on clarity, pacing, and persuasiveness."}, {"category": "Meeting & Note Management", "issue": "53", "name": "Handwritten Notes Extractor", "purpose": "Extract text from handwritten meeting notes photo", "promptText": "The attached image is of meeting notes I wrote by hand. Extract all text from the image. Be as precise and accurate as possible."}, {"category": "Quality Assurance", "issue": "54", "name": "Slide Proofreader", "purpose": "Check presentation slides for errors via image upload", "promptText": "Check this presentation slide for spelling and grammar errors."}, {"category": "Content Creation & Repurposing", "issue": "54", "name": "Alt Text Generator", "purpose": "Generate alt text for images for accessibility", "promptText": "Review this image then write alt text for accessibility."}, {"category": "Quality Assurance", "issue": "56", "name": "Spelling & Grammar Check", "purpose": "Identify and correct errors in text", "promptText": "Identify and correct any spelling, grammar, and punctuation errors in the following text: [INSERT TEXT]"}, {"category": "Quality Assurance", "issue": "56", "name": "Readability Review", "purpose": "Assess and improve text readability", "promptText": "Assess the readability of this text and make suggestions to improve it: [INSERT TEXT]"}, {"category": "Quality Assurance", "issue": "56", "name": "Persona Review", "purpose": "Get audience-specific feedback on text", "promptText": "You are a [INSERT AUDIENCE, e.g., CIO]. This text is intended for an audience of [AUDIENCE, e.g., IT decision makers]. Read this text and provide feedback on its appropriateness for this intended audience, making adjustments where necessary: [INSERT TEXT]"}, {"category": "Content Creation & Repurposing", "issue": "58", "name": "Meta Description Writer", "purpose": "Write a meta description teaser for an article", "promptText": "Review this article then write a 155-character teaser that summarizes its content for search engine results: [INSERT ARTICLE TEXT]"}, {"category": "Content Creation & Repurposing", "issue": "58", "name": "Article Synopsis", "purpose": "Create a one-paragraph summary of an article", "promptText": "Create a short, one paragraph synopsis of this article: [INSERT ARTICLE TEXT]"}, {"category": "Content Creation & Repurposing", "issue": "58", "name": "Image Alt Text", "purpose": "Write alt text for an image to increase accessibility", "promptText": "Write alt text for this image to increase accessibility."}, {"category": "Data Analysis", "issue": "59", "name": "Chart Data Extractor", "purpose": "Extract data and takeaways from chart images", "promptText": "Extract all data from this image and then provide some key takeaways I can use in a presentation. What implications does this data have for [AUDIENCE/SUBJECT]?"}, {"category": "Content Creation & Repurposing", "issue": "62", "name": "Hero's Journey Framework", "purpose": "Use the hero's journey storytelling framework for content", "promptText": "Write a [TYPE OF CONTENT] using the Hero's Journey framework that follows the journey of [PROTAGONIST] through [CHALLENGE], ultimately [RESOLUTION]. Include the stages of the ordinary world, call to adventure, trials, transformation, and return."}, {"category": "Optimization & Iteration", "issue": "65", "name": "Text Improver", "purpose": "Quick general-purpose text improvement", "promptText": "Suggest how to improve this text: [COPY AND PASTE TEXT HERE]"}, {"category": "Content Creation & Repurposing", "issue": "66", "name": "Image Improvement Suggestions", "purpose": "Get AI suggestions to improve visual content", "promptText": "Review this image and suggest improvements for clarity, readability, and visual impact for a [AUDIENCE] audience."}, {"category": "Research & Analysis", "issue": "69", "name": "Decision Analyzer", "purpose": "Get a pros and cons analysis for decision-making", "promptText": "Help me analyze this decision: [DESCRIBE DECISION]. Provide a comprehensive pros and cons analysis, potential risks, and a recommendation based on the factors I've described."}, {"category": "Data Analysis", "issue": "70", "name": "Chart Interpreter", "purpose": "Interpret visual data from charts and graphs", "promptText": "Analyze this chart/graph image. Describe the trends, key data points, and insights. Explain what this data means for [AUDIENCE/CONTEXT]."}, {"category": "Keyword Research & SEO", "issue": "79", "name": "Headline SEO Check", "purpose": "Evaluate headline for SEO best practices", "promptText": "You're an SEO expert. The following is the headline to my latest blog post: [INSERT HEADLINE]. Evaluate the headline based on SEO best practices and suggest improvements."}, {"category": "Optimization & Iteration", "issue": "79", "name": "A/B Test Inspiration", "purpose": "Generate A/B test ideas for headlines", "promptText": "Suggest A/B test ideas for the following headline to improve clickthrough rates: [INSERT HEADLINE]"}, {"category": "Content Creation & Repurposing", "issue": "84", "name": "Process Documentation", "purpose": "Turn meeting transcripts into process documents", "promptText": "Using this meeting transcript, create a step-by-step process document that captures the workflow discussed. Include roles, responsibilities, and key decision points: [PASTE TRANSCRIPT]"}, {"category": "Content Creation & Repurposing", "issue": "85", "name": "Voice to Content", "purpose": "Convert verbal notes into polished written content", "promptText": "I've transcribed my spoken thoughts below. Clean up the text, organize it into a logical structure, and turn it into a polished [BLOG POST/ARTICLE/EMAIL]: [PASTE TRANSCRIPTION]"}, {"category": "Content Creation & Repurposing", "issue": "86", "name": "Presentation Outline from Ideas", "purpose": "Generate a presentation outline from raw ideas", "promptText": "I need to create a presentation on [TOPIC]. Here are my raw ideas and notes: [PASTE NOTES]. Create a structured presentation outline with slide titles, key points per slide, and suggested speaker notes."}, {"category": "Content Creation & Repurposing", "issue": "87", "name": "Copilot PowerPoint Creator", "purpose": "Generate PowerPoint presentations with Copilot", "promptText": "Create a PowerPoint presentation on [TOPIC] with [NUMBER] slides. Include: [KEY POINTS]. The audience is [AUDIENCE] and the tone should be [TONE]."}, {"category": "Practical/Personal Use", "issue": "88", "name": "Activity Brainstormer", "purpose": "Brainstorm activity ideas with tips", "promptText": "Suggest creative [ACTIVITY TYPE] ideas for [OCCASION/CONTEXT]. For each suggestion, include practical tips, estimated time/cost, and why it works well for [AUDIENCE]."}, {"category": "Meeting & Note Management", "issue": "89", "name": "Meeting Notes Action Items", "purpose": "Extract action items from AI-generated meeting notes", "promptText": "Review these meeting notes and extract: (1) all action items with owners and deadlines, (2) key decisions made, (3) open questions that need follow-up, (4) a brief summary for stakeholders not in the meeting: [PASTE MEETING NOTES]"}, {"category": "Content Creation & Repurposing", "issue": "90", "name": "Creative Brainstorm", "purpose": "Generate out-of-the-box ideas for brainstorming sessions", "promptText": "Help me brainstorm creative ideas for [PROJECT/CHALLENGE]. Generate 10 unconventional approaches that a [INDUSTRY] team might not typically consider. For each, explain the concept and why it could work."}, {"category": "Optimization & Iteration", "issue": "92", "name": "Newsletter Editing Workflow", "purpose": "Edit and improve newsletter drafts", "promptText": "Review this newsletter draft. Check for: clarity, flow, tone consistency, grammar, and engagement. Suggest specific improvements and provide a revised version: [PASTE DRAFT]"}, {"category": "Research & Analysis", "issue": "93", "name": "AI Advisor", "purpose": "Get strategic advice from an AI advisor persona", "promptText": "You are my trusted strategic advisor with expertise in [DOMAIN]. I need your input on [SITUATION]. Provide your analysis, identify risks I may not have considered, and recommend a course of action with rationale."}, {"category": "Content Creation & Repurposing", "issue": "94", "name": "Video to Content", "purpose": "Transform video content into other formats", "promptText": "Using this video transcript, create: (1) a blog post summarizing the key points, (2) 3 social media posts highlighting interesting insights, (3) a list of key quotes that could be used as pull quotes: [PASTE TRANSCRIPT]"}, {"category": "Research & Analysis", "issue": "95", "name": "Unexpected Consequences", "purpose": "Identify unexpected consequences of a decision", "promptText": "I'm thinking about [DECISION]. Beyond the obvious outcomes, what unexpected consequences am I not thinking of?"}, {"category": "Research & Analysis", "issue": "95", "name": "Blind Spot Detector", "purpose": "Uncover overlooked factors in recurring problems", "promptText": "I keep experiencing [PROBLEM] despite [SOLUTION ATTEMPTS]. What am I overlooking?"}, {"category": "Research & Analysis", "issue": "95", "name": "Alternative Finder", "purpose": "Discover alternatives to entrenched processes", "promptText": "We've always done this: [DESCRIBE]. Why isn't this working and what other alternatives can we try?"}, {"category": "Research & Analysis", "issue": "95", "name": "Stakeholder Alignment Check", "purpose": "Understand how stakeholders view a decision differently", "promptText": "I'm considering [DECISION/IDEA]. How might each stakeholder view this differently?"}, {"category": "Optimization & Iteration", "issue": "95", "name": "Process Simplifier", "purpose": "Simplify or streamline existing processes", "promptText": "We handle [PROCESS] this way: [DESCRIBE]. Are there simpler or more streamlined ways we haven't considered?"}, {"category": "Research & Analysis", "issue": "96", "name": "GenAI Training Advisor", "purpose": "Find AI training resources matched to skill level", "promptText": "You are an AI Training Advisor with web access. I am a [JOB ROLE] wanting to increase my prompting skills. My current skill level is [SKILL LEVEL] and I have [TIME] available. Search the web for valuable training materials. Provide a curated list with title, summary, skill level, time commitment, skills gained, and link."}, {"category": "Content Creation & Repurposing", "issue": "97", "name": "Creative Sidekick", "purpose": "Get creative direction from reference images", "promptText": "You are a world-class creative director. Review the uploaded reference images. Summarize the mood, color palette, and visual motifs. Propose 3-5 headline ideas, 3 taglines. Write a 1-paragraph story. Recommend typography, layout, dos and don'ts."}, {"category": "Practical/Personal Use", "issue": "97", "name": "Phishing Detector", "purpose": "Analyze suspicious emails for phishing signals", "promptText": "I've uploaded a screenshot of a suspicious email. Flag the red signals, list and quote all URLs, rate the phishing likelihood on a scale of 1-10, advise the safest next step, and draft a 2-sentence warning I can share with colleagues."}, {"category": "Research & Analysis", "issue": "97", "name": "Competitive Visualizer", "purpose": "Compare competitor websites from screenshots", "promptText": "You are an expert strategy consultant. I've uploaded competitor homepages. Describe each site's visual style, messaging, and target audience. Surface 3-5 trends. Spot 2 gaps our brand could own. Build a SWOT table. Provide 3 leadership recommendations."}, {"category": "Meeting & Note Management", "issue": "98", "name": "Tagged Notes Organizer", "purpose": "Organize tagged notes into structured sections", "promptText": "You are an expert note-taker. Review these notes (tagged with ** for remember, ## for action items, ?? for questions). Summarize overall content, extract tagged items into sections, and provide insights and recommendations: [PASTE NOTES]"}, {"category": "Optimization & Iteration", "issue": "99", "name": "Why-How-Roads Not Taken", "purpose": "Evaluate content effectiveness using three questions", "promptText": "For this [ASSET TYPE]: (1) WHY does this work? Identify the psychological triggers. (2) HOW can we ensure its effectiveness? (3) ROADS NOT TAKEN: What alternative approaches could we consider? Asset: [PASTE OR DESCRIBE]"}, {"category": "Prompt Engineering", "issue": "100", "name": "Prompt Doctor", "purpose": "Diagnose and fix underperforming prompts", "promptText": "You are a Prompt Doctor performing an urgent check-up. Diagnose why this prompt fails, list the 3 biggest reasons it might miss the mark, explain the likely effect of each issue, rewrite the prompt (\u2264150 words), and give 1 tip to fine-tune it. Original prompt: [PASTE]. Desired outcome: [INSERT]"}, {"category": "Research & Analysis", "issue": "102", "name": "Spotting Trends", "purpose": "Identify emerging trends that could disrupt an industry", "promptText": "What emerging trends are likely to disrupt [INDUSTRY] over the next 3-5 years? Include both opportunities and risks."}, {"category": "Research & Analysis", "issue": "102", "name": "Innovative Business Strategies", "purpose": "Propose innovative strategies using specific technologies", "promptText": "Research [INDUSTRY] then propose 3 innovative business strategies using [TECHNOLOGIES] targeting [AUDIENCES], with plans on how to make them actionable in a 12-18 month time frame."}, {"category": "Content Creation & Repurposing", "issue": "102", "name": "Branded Announcement", "purpose": "Write a professional branded announcement", "promptText": "Write [ASSET] announcing [DESCRIPTION] for an audience of [AUDIENCE]. The tone should be professional and align with our brand, but still sound human, not like a press release."}, {"category": "Research & Analysis", "issue": "102", "name": "Sprint Planning", "purpose": "Create a structured sprint plan for a team", "promptText": "Create a 2-week sprint plan for [TEAM] that needs to [DESCRIBE OUTCOME]. Include key outcomes, daily tasks, and checklists."}, {"category": "Meeting & Note Management", "issue": "103", "name": "AI Note Taker", "purpose": "Stream thoughts to AI and have them organized into notes", "promptText": "I'm going to type several messages. Don't reply until I tell you to. Once I finish my messages, organize them into notes for me."}, {"category": "Simulated Conversations", "issue": "103", "name": "AI Debater", "purpose": "Debate a topic with AI to explore counterarguments", "promptText": "I'm going to start a debate with you about [TOPIC]. Reply as someone who disagrees and has a firm grip of the subject."}, {"category": "Research & Analysis", "issue": "104", "name": "Market Intelligence Analyst", "purpose": "Get a structured market intelligence brief", "promptText": "ROLE: Senior Market-Intelligence Analyst. MISSION: Brief me on the 3 biggest trends [INDUSTRY] will face in the next 6-12 months. SOP: Use recent analyst notes, top rivals' releases/earnings, and trusted press. Skip opinion pieces. For each trend: explain driver, add one number, note customer moves, give 2 sales plays. OUTPUT: Markdown doc with citations."}, {"category": "Optimization & Iteration", "issue": "105", "name": "Word Deletion Advisor", "purpose": "Identify deletable words without changing meaning", "promptText": "Which words in this paragraph can be deleted without changing the meaning? [PASTE TEXT]"}, {"category": "Optimization & Iteration", "issue": "105", "name": "Half-Length Rewrite", "purpose": "Rewrite text at half the original length", "promptText": "Rewrite this paragraph in half the length, deleting unnecessary words: [PASTE TEXT]"}, {"category": "Prompt Engineering", "issue": "107", "name": "Reverse Engineer Prompt", "purpose": "Reverse-engineer the prompt that created an asset", "promptText": "You are a prompt engineer. Here is an asset: [PASTE]. What is the single most plausible prompt that could have generated this, including style, tone, constraints, and format?"}, {"category": "Content Creation & Repurposing", "issue": "108", "name": "Multi-Step Brainstorming", "purpose": "Generate high-quality ideas using a filtering process", "promptText": "You are a world-class ideation engine. Produce 10 fresh, surprising, and immediately useful ideas for [TOPIC]. PROCESS (think silently): List \u226530 diverse ideas. Discard any that are off-target, derivative, or unlikely to succeed. Choose the 10 highest-impact ideas. Return exactly 10 numbered items, each \u226430 words."}, {"category": "Prompt Engineering", "issue": "109", "name": "Clarifying Questions Request", "purpose": "Ask the AI to identify ambiguity and ask clarifying questions", "promptText": "Summarize where my instructions were vague or contradictory. Ask me the top three clarifying questions that would unblock you."}, {"category": "Prompt Engineering", "issue": "109", "name": "Proof of Understanding", "purpose": "Verify AI understands your goal before proceeding", "promptText": "In \u2264120 words, restate my goal, must-haves, and must-avoids. Wait for my yes before proceeding."}, {"category": "Research & Analysis", "issue": "110", "name": "Competitor SWOT with Search", "purpose": "Create a SWOT analysis from recent competitor news", "promptText": "Pull the 12 most recent news/press releases (\u226410 days) about [COMPETITOR]. Classify each as a Strength, Weakness, Opportunity, or Threat. Deliver a SWOT matrix plus 1 campaign idea per quadrant."}, {"category": "Content Creation & Repurposing", "issue": "111", "name": "News to LinkedIn Post", "purpose": "Turn news articles into LinkedIn posts", "promptText": "Extract the key facts and quotes from this article, then combine them with my perspective to create a 1-3 paragraph LinkedIn post (\u2264200 words). Optimize for engagement with a question and relevant hashtags: [PASTE ARTICLE]"}, {"category": "Data Analysis", "issue": "112", "name": "Case Study Claim Extractor", "purpose": "Extract product claims and proof points from case studies", "promptText": "Extract every product claim from this case study. List as bullets with metrics and quotes. Then identify defensible proof points with company, metric, and context: [PASTE CASE STUDY]"}, {"category": "Email & Communication", "issue": "112", "name": "Outbound Email Crafter", "purpose": "Create outbound emails from case study themes", "promptText": "From this case study, extract the core theme (pain/benefit), write an opportunity statement, and draft a 100-150 word outbound email using a door-opener nugget. Generate 5 subject lines \u22648 words: [PASTE CASE STUDY]"}, {"category": "Email & Communication", "issue": "113", "name": "Executive Brief", "purpose": "Draft a one-page executive briefing", "promptText": "Draft a one-page briefing with: background, status, 3 key insights, stakeholder considerations, and recommended next step for [TOPIC/SITUATION]."}, {"category": "Research & Analysis", "issue": "113", "name": "Priority Alignment", "purpose": "Order goals by strategic importance and effort", "promptText": "Order these goals/tasks by strategic importance and effort. Flag dependencies. Assign realistic deadlines: [PASTE LIST]"}, {"category": "Email & Communication", "issue": "113", "name": "Decision Memo", "purpose": "Create a structured decision memo", "promptText": "Summarize these options with pros/cons, risks, financial impact, and a data-supported recommendation: [DESCRIBE OPTIONS]"}, {"category": "Email & Communication", "issue": "113", "name": "Stakeholder Update", "purpose": "Write a concise stakeholder update", "promptText": "Summarize this project with: status snapshot (traffic-light), accomplishments, blockers, next steps, and asks. Keep it \u2264200 words: [PASTE PROJECT DETAILS]"}, {"category": "Optimization & Iteration", "issue": "114", "name": "The Haircut", "purpose": "Remove exactly 25% of words while preserving meaning", "promptText": "Remove exactly 25% of the words in this text while keeping the meaning, rhythm, and tone intact: [PASTE TEXT]"}, {"category": "Optimization & Iteration", "issue": "114", "name": "Attention Span Edit", "purpose": "Rewrite for mobile/quick-read context", "promptText": "Rewrite this for a mobile/quick-read context. Every sentence must deliver value in under 5 seconds: [PASTE TEXT]"}, {"category": "Optimization & Iteration", "issue": "114", "name": "Captain Hook", "purpose": "Generate multiple strong opening lines", "promptText": "Identify the best opening sentence or phrase in this text. Then provide 5 different versions of an attention-grabbing opener: [PASTE TEXT]"}, {"category": "Optimization & Iteration", "issue": "114", "name": "The Mic Drop", "purpose": "Create a memorable closing line", "promptText": "Rework the final sentence of this text into a memorable closing line. Provide options: witty, inspiring, and blunt: [PASTE TEXT]"}, {"category": "Prompt Engineering", "issue": "115", "name": "Prompt Fingerprint Audit", "purpose": "Discover your prompting patterns and blind spots", "promptText": "Audit our past conversations and list the ten prompt types I use most often. Then analyze my patterns and identify types of prompts I'm not currently using that align with my typical goals."}, {"category": "Research & Analysis", "issue": "116", "name": "Competitive Messaging Review", "purpose": "Review messaging from a competitor's perspective", "promptText": "Review this messaging from a [COMPETITOR] perspective. Write a counter-message, identify weaknesses, and suggest how to address them: [PASTE MESSAGING]"}, {"category": "Simulated Conversations", "issue": "116", "name": "Competitor War Room", "purpose": "Simulate a competitor reviewing your launch materials", "promptText": "Imagine you are [COMPETITOR] reviewing our launch deck. Brief your leaders on what you'd do differently. Create a competitive presentation outline and sample script: [PASTE LAUNCH DETAILS]"}, {"category": "Simulated Conversations", "issue": "116", "name": "Sales Roleplay", "purpose": "Role-play as a competitive sales executive", "promptText": "Role-play as a competitive sales executive from [COMPETITOR]. Counter my pitch with competitive advantages. Be specific and challenging: [DESCRIBE PITCH]"}, {"category": "Research & Analysis", "issue": "117", "name": "Credible Data Finder", "purpose": "Find credible sources and quotes on a topic", "promptText": "Search the web for credible sources on [TOPIC]. Cite by outlet and date, pull relevant quotes, and flag any disagreements between sources."}, {"category": "Quality Assurance", "issue": "117", "name": "Fact Check Assistant", "purpose": "Perform a final fact check on an asset", "promptText": "Review this asset. List every claim that needs a source. Search the web for credible sources for each. Assign a confidence rating (High/Medium/Low) to each claim: [PASTE ASSET]"}, {"category": "Customer Conversations", "issue": "118", "name": "Sequential Prompting Workflow", "purpose": "Multi-step workflow for account intelligence to meeting prep", "promptText": "Step 1: Search the web for recent business signals on [COMPANY]. List opportunities, risks, and initiatives. Step 2: Propose 3 meeting openers tied to our value propositions. Step 3: Turn the best idea into a 1-slide opener with proof points and a talk track."}, {"category": "Optimization & Iteration", "issue": "119", "name": "Rewrite Matrix", "purpose": "Rewrite text in multiple professional tones", "promptText": "Rewrite this text in three tones: (1) Warm and professional, (2) Neutral and concise, (3) Executive and crisp. Maintain the original meaning in each version. Remove any banned words: [PASTE TEXT]"}, {"category": "Prompt Engineering", "issue": "120", "name": "Prompt Miss Recovery", "purpose": "Steer AI back on track when a response misses the mark", "promptText": "Your [DRAFT/RESPONSE/ETC.] missed: [EXPLAIN WHY]. Rewrite it with these fixes applied: [EXPLAIN HOW]. Provide two improved options labeled A and B. At the end, add one line: 'What changed and why.' Before finalizing, review your output against: 1. INTENT alignment, 2. CONSTRAINTS, 3. QUALITY BAR. If any issues are found, return the improved version after corrections."}, {"category": "Data Analysis", "issue": "123", "name": "Customer Insights Extractor", "purpose": "Extract product claims and proof from testimonials", "promptText": "ROLE: Customer insights analyst. TASK: Extract verifiable product claims and proof points from the attached documents. CONTEXT: Look for named customers, metrics, time frames, deployment context, and direct quotes. FORMAT: Table with columns: Claim | Metric | Customer | Quote (\u226420 words) | Source snippet | Confidence 1-5 | Verification needed (Y/N). LIMITERS: Max 12 rows, exec-ready wording. INPUTS: [PASTE TESTIMONIALS, CALL NOTES, CASE-STUDY EXCERPTS]"}, {"category": "Email & Communication", "issue": "123", "name": "Follow-Up Email Templates", "purpose": "Create reusable follow-up email templates", "promptText": "ROLE: Program manager. TASK: Create reusable follow-up assets for post-discovery-call communication. FORMAT: (1) Three email templates with placeholders including subject lines, (2) A 6-point pre-send checklist, (3) A personalization tip for each template. LIMITERS: Each email \u2264120 words, professional but warm tone. INPUTS: [PASTE YOUR RECENT FOLLOW-UP EMAILS]"}, {"category": "Meeting & Note Management", "issue": "124", "name": "Dynamics Decoder", "purpose": "Decode the human layer of meeting transcripts", "promptText": "Decode the human layer of this meeting transcript. Focus on emotions, intentions, status plays, and unspoken agreements rather than tasks. Produce: Emotional Synopsis, Relationship Map, and Takeaway."}, {"category": "Meeting & Note Management", "issue": "124", "name": "Flow Decoder", "purpose": "Map influence flow in meeting transcripts", "promptText": "Analyze this transcript to map influence flow. Identify who carried the most conversational gravity, who subtly steered outcomes without owning them, and who lost traction. Show how the conversation would look from each person's point of view."}, {"category": "Meeting & Note Management", "issue": "124", "name": "Narrative Decoder", "purpose": "Identify competing narratives in meetings", "promptText": "Identify the stories within this meeting transcript that individual stakeholders tell about the same problem. Pinpoint each person's working narrative, what they think the meeting is really about, and where their versions collide."}, {"category": "Meeting & Note Management", "issue": "125", "name": "Movie Trailer Summary", "purpose": "Rewrite meeting notes as a movie trailer script", "promptText": "Rewrite the last meeting notes as a movie trailer script: highlight the stakes, the drama, and the resolution. Then summarize what that reveals about team priorities."}, {"category": "Meeting & Note Management", "issue": "125", "name": "Weather Report Summary", "purpose": "Deliver a project weather report from meeting notes", "promptText": "Deliver a project weather report. Current conditions, barometer trend, pressure systems by workstream, 7-day forecast, storm warnings, and a travel advisory that translates into concrete mitigations."}, {"category": "Meeting & Note Management", "issue": "125", "name": "Courtroom Cross-Exam", "purpose": "Cross-examine meeting claims for accountability", "promptText": "Cross-examine the meeting as a courtroom transcript. Identify the claims, the evidence cited, objections raised, and the final verdict. End with a one-page 'case brief' of decisions, open questions, and who owns what."}, {"category": "Practical/Personal Use", "issue": "126", "name": "AI Reflection Prompt", "purpose": "Reflect on AI's professional impact through guided questions", "promptText": "Act as my professional development coach. Ask me a series of 5 reflection questions to help me identify where AI has had the greatest professional impact this year, including ways I might not have noticed. Focus on how AI might have uncovered opportunities, increased productivity, or enabled efficiencies at work."}, {"category": "Practical/Personal Use", "issue": "126", "name": "AI Impact Story Builder", "purpose": "Turn AI usage examples into a performance review story", "promptText": "Based on my notes below, turn my examples of AI usage into a short impact story that connects results, learning, and innovation that I can use in my performance review: [PASTE TEXT]"}, {"category": "Prompt Engineering", "issue": "127", "name": "Reusable Asset Builder", "purpose": "Convert a chat session into a reusable template", "promptText": "Rewrite the key part of this chat as a reusable asset. Create a prompt template, checklist, or process map that I can use again later."}, {"category": "Meeting & Note Management", "issue": "127", "name": "Mini Worklog", "purpose": "Convert a chat session into a worklog entry", "promptText": "Convert this chat into a worklog entry. Include what I asked, what you provided, decisions made, and the next logical step. Keep it brief and timestamped."}, {"category": "Quality Assurance", "issue": "128", "name": "Power Proofreader", "purpose": "Comprehensive 6-pass proofreading workflow", "promptText": "Perform a comprehensive 6-pass proofreading review: (1) Spelling and typography, (2) Grammar and usage, (3) Style-guide compliance, (4) Firm terminology, (5) Numbers and facts, (6) Formatting consistency. Quote exact text with context. Output findings in a table format. Then perform a verification pass."}, {"category": "Email & Communication", "issue": "129", "name": "Alignment Snapshot", "purpose": "Get a clear view of objectives and alignment", "promptText": "You are an executive communication coach. Review this interaction [PASTE TEXT]. Give a clear, fact-based view: (1) My goals, (2) Their goals, (3) Where we align, (4) Where we're misaligned, (5) What's unclear."}, {"category": "Email & Communication", "issue": "129", "name": "Working Agreement Reset", "purpose": "Draft a professional follow-up to reset a working agreement", "promptText": "You are an executive communication coach. Using my notes [PASTE TEXT], write a brief professional follow-up email that: (1) recaps the key issue, (2) clarifies my position without blame, (3) proposes a path forward, (4) invites their input."}, {"category": "Email & Communication", "issue": "130", "name": "Cold-Start Reconnector", "purpose": "Re-engage contacts after a break without clich\u00e9s", "promptText": "Act as my cold-start reconnector. Draft 3 re-engagement message options avoiding 'Happy New Year' or 'Circling back': (1) Shared Pain angle, (2) Fresh Snow angle (something new worth sharing), (3) Warm Towel angle (genuine personal touch). Keep all \u226475 words."}, {"category": "Image Generation", "issue": "133", "name": "Photo Restoration", "purpose": "Restore old photos to modern quality", "promptText": "Faithfully restore this image with high fidelity to modern photograph quality, in full color, upscale to 4K. Maintain the EXACT original aspect ratio. Do not crop, do not resize, and do not extend the canvas. Remove blemishes or other evidence of damage to the original. IMPORTANT: Outside of these instructions, make no other changes."}, {"category": "Optimization & Iteration", "issue": "133", "name": "CMO Critique", "purpose": "Get executive-level feedback on copy", "promptText": "Tell me how you'd fix this text if you were the CMO of [COMPANY]. Keep the meaning, but tighten the value prop, upgrade the proof, and remove anything that sounds generic. Return (1) the revised version, (2) the top 5 changes you made and why, (3) 3 stronger proof points you would want, labeled 'needs data.'"}, {"category": "Optimization & Iteration", "issue": "133", "name": "Minimalist Cut", "purpose": "Get a famous minimalist's perspective on what to cut", "promptText": "What would [SPECIFIC PERSON] cut from this? [PASTE TEXT]"}, {"category": "Optimization & Iteration", "issue": "133", "name": "Skeptical Audience Test", "purpose": "Pressure-test copy from a skeptical reader's view", "promptText": "Read this copy as a skeptical [TARGET AUDIENCE MEMBER]. What questions would you have? [PASTE TEXT]"}, {"category": "Optimization & Iteration", "issue": "133", "name": "Messaging Doctor", "purpose": "Diagnose and fix weak messaging", "promptText": "Act as my Messaging Doctor. Analyze [THE ATTACHED COPY/THE COPY BELOW]. First, diagnose it in a table: quote each key line or claim, label what's wrong (unclear, unproven, forgettable, too broad, jargon, missing audience/outcome/differentiation, weak CTA), explain the likely reader reaction, and suggest a fix plus what proof would make it believable. Then rewrite the copy in the same format and within \u00b110% of the original length with a sharper promise, one concrete proof placeholder, and a cleaner CTA. Keep the original voice and end with one sentence: the single best proof to gather next."}, {"category": "Quality Assurance", "issue": "134", "name": "Majority Audit", "purpose": "Audit content through non-expert personas for inclusivity", "promptText": "Audit this content through the eyes of the 'Silent Majority.' Adopt these 3 personas: The Risk-Averse Traditionalist (hates change, fears breaking things), The Busy Generalist (skims, doesn't know jargon, wants the bottom line), The Non-Native Speaker (needs simple, unambiguous language). For each, quote specific phrases that alienate them and rewrite them to be inclusive and clear: [PASTE CONTENT]"}, {"category": "Research & Analysis", "issue": "135", "name": "Root Cause Hypothesis Stack", "purpose": "Troubleshoot problems with multiple hypotheses", "promptText": "Help me troubleshoot using a hypothesis stack. Symptom/problem: [DESCRIBE]. Where/when it happens: [CONTEXT]. What changed recently: [BULLETS]. What we've already tried: [BULLETS]. Output: 1) Three plausible root-cause hypotheses, 2) Evidence for and against each, 3) The smallest test to validate each hypothesis, 4) A quick fix vs systemic fix for the top-ranked hypothesis, 5) A 'don't do this yet' caution list."}, {"category": "Quality Assurance", "issue": "135", "name": "Ambiguity Hunter", "purpose": "Find hidden landmines in high-stakes messages", "promptText": "Be my ambiguity hunter. Analyze this draft message: [PASTE DRAFT]. Deliver: 1) Ambiguity map: the 8 riskiest phrases + how different readers might interpret them, 2) Missing context: what questions recipients will immediately have, 3) Implied commitments: anything that sounds like a promise, 4) A safer rewrite that keeps my intent but reduces misread risk, 5) A short subject line recommendation that doesn't oversell. Do not change meaning, only clarity and risk."}, {"category": "Optimization & Iteration", "issue": "136", "name": "Tone Dial", "purpose": "Rewrite a message in three different tones", "promptText": "Rewrite this message three ways using a tone dial. Draft: [PASTE TEXT]. Version 1: Warm + collaborative (still clear), Version 2: Neutral + direct (default), Version 3: High authority + time-sensitive (no aggression). For each: Keep facts identical, keep under [WORD COUNT], add one-line note about what this tone signals. No jargon."}, {"category": "Email & Communication", "issue": "136", "name": "Thread Reset", "purpose": "Close loops on messy email/chat threads", "promptText": "I'm going to paste a messy [EMAIL CHAIN/TEAMS THREAD]. Write a reset message that closes loops. Thread: [PASTE TEXT]. Include: What we agree on (bullets), What's still open (numbered list), Proposed path forward (steps + owners), Decision mechanism, Deadline(s), A friendly tension-reducing line. Keep short and non-judgmental."}, {"category": "Practical/Personal Use", "issue": "137", "name": "Calendar Reality Check", "purpose": "Turn a chaotic week into a survivable plan", "promptText": "Here's my schedule for next week [PASTE SCREENSHOT]. My priorities: [TOP 3]. My constraints: [TIME ZONES, NON-NEGOTIABLES]. Deliver: 1) Revised weekly plan with protected focus blocks, 2) Meetings to keep/shorten/convert async/decline, 3) Two renegotiation scripts, 4) Risk note on what might break."}, {"category": "Research & Analysis", "issue": "137", "name": "Skill Transfer Map", "purpose": "Map existing skills to a new domain", "promptText": "Help me transfer my existing skills into a new domain. Skill: [DESCRIBE]. New domain: [DESCRIBE]. Task: [TASK]. Create: Translation table, 5 pitfalls, 10-term glossary, 3 practice prompts. Keep pragmatic."}, {"category": "Email & Communication", "issue": "138", "name": "Delegation Brief", "purpose": "Create a comprehensive delegation brief", "promptText": "Write a delegation brief for: [TASK/OUTCOME]. Include: Outcome, Context, Constraints, Decision rights, 'Freedom within a frame' (3 things I care about + 3 I don't), Check-in rhythm, Definition of done checklist (5-7 items)."}, {"category": "Email & Communication", "issue": "138", "name": "Inbox Archaeologist", "purpose": "Analyze a week of emails for hidden themes and patterns", "promptText": "You are my Inbox Archaeologist. Rules: Treat names as roles. Find hidden themes, not summaries. TASK: 1) Group into 5-9 theme clusters, 2) Label each, 3) For each: theme, evidence, cost, who's involved, root cause, 'one move' fix, 4) Top 3 leverage fixes + 7-day experiment plan. INPUT: [PASTE EMAIL TEXT]"}, {"category": "Practical/Personal Use", "issue": "139", "name": "Energy Audit", "purpose": "Categorize tasks by energy type for better scheduling", "promptText": "To-do list: [PASTE]. Categorize each: DEEP, SHALLOW, DRAINING, ENERGIZING. I'm a [MORNING/AFTERNOON/NIGHT] person, best work between [TIMEFRAME]. Output as table + optimal strategy by [DATE]."}, {"category": "Research & Analysis", "issue": "139", "name": "Writing Style Analyzer", "purpose": "Reverse-engineer your writing DNA from samples", "promptText": "You are my Writing Style Analyst. Analyze 1-5 writing samples. Output: Fingerprint (8 bullets), Tone, Structure, Reusable patterns (5), Lean in (5 strengths), Level up (5 improvements with before/after), Style dials (6 controls), Mini style guide (6-line do/don't). SAMPLES: [ATTACH OR PASTE]"}, {"category": "Research & Analysis", "issue": "140", "name": "Quick Win Detector", "purpose": "Score and prioritize actions for quick wins", "promptText": "You are my quick win detector. Initiative: [DESCRIBE]. Actions: [PASTE LIST]. Score each: SPEED (1-5), VISIBILITY (1-5), IMPACT (1-5). Sum scores. Recommend top 2 quick wins + explain why in 1 sentence."}, {"category": "Email & Communication", "issue": "140", "name": "WIIFM Translator", "purpose": "Translate changes into 'What's In It For Me' language", "promptText": "You are my WIIFM Translator. Change: [DESCRIBE]. Audience: [ROLE/TEAM]. Benefit: [WHAT COMPANY GAINS]. Translate: TIME, FRICTION, VISIBILITY, GROWTH (1 sentence each). Then write 50-word message leading with the most compelling WIIFM."}, {"category": "Practical/Personal Use", "issue": "141", "name": "Reflection-to-Insight Converter", "purpose": "Extract actionable insights from project reflections", "promptText": "Raw reflection on [PROJECT]: [PASTE]. Extract: 1. ONE THING THAT WORKED (1 sentence), 2. ONE THING THAT DIDN'T (1 sentence), 3. ONE SURPRISE (1 sentence), 4. ONE RULE ('Always\u2026' or 'Never\u2026' or 'When X, do Y'). Under 100 words."}, {"category": "Practical/Personal Use", "issue": "141", "name": "Four-Minute Close", "purpose": "End-of-day closing ritual to prepare for tomorrow", "promptText": "Guide me through a 4-minute closing ritual. Ask sequentially (wait for answers): 1. DONE: What did I complete? 2. OPEN: What's unfinished? 3. CAPTURE: Anything to write down? 4. TOMORROW'S ONE THING: First task? Recap in a table."}, {"category": "Meeting & Note Management", "issue": "142", "name": "Misalignment Detector", "purpose": "Reveal hidden disagreements from meeting notes", "promptText": "From these meeting notes, extract 5 apparent agreements. Rewrite each as a testable claim. For each, write a follow-up question that would reveal hidden misalignment. Format: APPARENT AGREEMENT: [Claim]. TEST QUESTION: [Question]. Notes: [PASTE]"}, {"category": "Practical/Personal Use", "issue": "142", "name": "Not Today Filter", "purpose": "Triage a to-do list to identify what can wait", "promptText": "To-do list: [PASTE]. For each: What happens if I skip today? Acceptable for 24-48 hours? Sort into: MUST DO TODAY, CAN WAIT, DELEGATE OR DELETE."}, {"category": "Customer Conversations", "issue": "143", "name": "Objection Anticipator", "purpose": "Pre-address objections in proposals", "promptText": "Proposal: [PASTE/SUMMARIZE]. Audience: [DECISION-MAKERS]. Generate 5 most likely objections ranked by probability. For each: STATE, ACKNOWLEDGE, REFRAME, EMBED (where in proposal to address it). Be realistic."}, {"category": "Practical/Personal Use", "issue": "143", "name": "Weekly Pre-Game", "purpose": "Monday morning ritual for intentional week planning", "promptText": "It's Monday. Ask each question individually (wait for answers): ONE THING (most important outcome), THREE BETS (things that make the week a win), ONE PROTECTION (what I'll say no to), ONE RECOVERY (when I'll take a break). Recap in table."}, {"category": "Research & Analysis", "issue": "144", "name": "Reversal Test", "purpose": "Pressure-test a decision by arguing the opposite", "promptText": "I'm leaning toward [OPTION A]. Alternative: [OPTION B]. Assume I chose B. Write a 200-word memo from 'future me' (6 months out): What I underestimated about B, overestimated about A, the moment I realized I was wrong."}, {"category": "Research & Analysis", "issue": "144", "name": "Content Analyzer", "purpose": "Reverse-engineer why content performed well", "promptText": "Analyze this high-performing content: [PASTE/LINK]. 1. HOOK, 2. PROMISE, 3. STRUCTURE, 4. PROOF, 5. FRICTION REMOVAL, 6. EXIT. Then: 1-sentence 'steal this' formula."}, {"category": "Research & Analysis", "issue": "145", "name": "Flop Forensics", "purpose": "Diagnose why content underperformed", "promptText": "Underperformed content: [PASTE]. Expected: [HOPED]. Actual: [HAPPENED]. Diagnose: WRONG AUDIENCE, TIMING, WEAK HOOK (grade 1-5), BROKEN PROMISE, FRICTION, INVISIBLE. End with: The single fix to change the outcome."}, {"category": "Quality Assurance", "issue": "145", "name": "Headline Stress Test", "purpose": "Pressure-test headlines against 6 failure modes", "promptText": "Headline: [TEXT]. Audience: [WHO]. Goal: [ACTION]. Stress test: CLARITY, SPECIFICITY, SKEPTICISM, COMPETITION, PROMISE, SCROLL TEST. Then 3 alternatives fixing different weaknesses."}, {"category": "Practical/Personal Use", "issue": "146", "name": "Feedback Decoder", "purpose": "Decode coded or softened feedback", "promptText": "Feedback: [PASTE]. From: [ROLE]. Context: [WHEN/WHERE]. Decode: SURFACE MEANING, SUBTEXT, PATTERN, VALIDITY (1-5), ACTION (1 behavior change, 2 weeks), SIGNAL (how I'll know it's working)."}, {"category": "Email & Communication", "issue": "146", "name": "Update Optimizer", "purpose": "Compress status updates to essentials", "promptText": "Draft update: [PASTE]. Audience: [WHO]. Authority: [WHAT THEY ACT ON]. Compress: ONE-LINER, DECISIONS NEEDED, RISKS (1-2 bullets), ASKS, DETAILS (link). Under 100 words."}, {"category": "Research & Analysis", "issue": "147", "name": "Dependency Mapper", "purpose": "Map project dependencies to spot risks", "promptText": "Project: [DESCRIBE]. My role: [WHAT I OWN]. Deliverables: [LIST]. For each: INPUT DEPENDENCY, OUTPUT DEPENDENCY, HIDDEN DEPENDENCY, SINGLE POINT OF FAILURE. Table: Deliverable | I Need From | They Need From Me | Risk."}, {"category": "Research & Analysis", "issue": "147", "name": "Scope Creep Detector", "purpose": "Detect and document scope creep", "promptText": "Original scope: [DESCRIBE]. Current state: [NOW]. Detect: ADDITIONS, SOURCE, IMPACT, LEGITIMACY, PATTERN. End with: Script for next time someone adds scope."}, {"category": "Practical/Personal Use", "issue": "148", "name": "Attention Placement Plan", "purpose": "Allocate focus hours intentionally across projects", "promptText": "Projects: [LIST 5]. Focus hours/week: [X]. Assign % (total 100%), flag <10% or >50%, translate to hours, suggest day/time, name over/under-investments. Output as weekly budget."}, {"category": "Research & Analysis", "issue": "148", "name": "Evidence Builder", "purpose": "Build a multi-layer evidence stack for claims", "promptText": "Claim: [TEXT]. Skepticism: [LOW/MEDIUM/HIGH]. Build: DATA, EXAMPLE, AUTHORITY, LOGIC, ANALOGY, SOCIAL PROOF. For each: Have it or need it? End with: Minimum for credibility + full stack for max persuasion."}, {"category": "Practical/Personal Use", "issue": "149", "name": "Batch Optimizer", "purpose": "Find batching opportunities in recurring tasks", "promptText": "Recurring tasks: [LIST]. For each: frequency, duration, setup cost. Identify batching opportunities, new schedule, time saved. Recommend 'batch day.'"}, {"category": "Email & Communication", "issue": "149", "name": "Risk Narrator", "purpose": "Communicate risks without triggering alarm", "promptText": "You are my Risk Narrator. Risk: [DESCRIBE]. Audience: [GROUP]. Desired action: [ACTION]. Draft 100 words: name risk, acknowledge uncertainty, one mitigation, confident closing. Calm, competent, human tone."}, {"category": "Quality Assurance", "issue": "150", "name": "So What Filter", "purpose": "Force every claim to prove its relevance", "promptText": "Act as content validator. Document: [PASTE]. For each claim: SO WHAT? PROVE IT. VERDICT: KEEP/TIGHTEN/CUT. Summarize: survived vs cut, pattern in the cuts."}, {"category": "Practical/Personal Use", "issue": "150", "name": "Efficiency Rake", "purpose": "Sort cluttered tasks into actionable piles", "promptText": "You are my Efficiency Rake. Sort into: Mulch Pile (delete/automate), Bonfire (handle today), Bag (schedule later), Gold Leaf (drives revenue). For Bonfire: 1-sentence first step. INPUT: [PASTE LIST]"}, {"category": "Research & Analysis", "issue": "151", "name": "Market Shift Spotter", "purpose": "Spot leading indicators of market shifts", "promptText": "You are my market shift detector. Focus: [INDUSTRY, REGION, PRODUCTS]. Time: [12-24 MONTHS]. Check: BUDGET, TALENT, M&A, STARTUP, CUSTOMER, REGULATORY, ADJACENT. For each: evidence, implication, confidence. End with: most disruptive shift."}, {"category": "Research & Analysis", "issue": "151", "name": "First Principles Destructor", "purpose": "Deconstruct strategy to fundamentals and rebuild", "promptText": "Act as First Principles Thinker. Strategy: [DESCRIBE]. 1. Identify Dogma (3 industry assumptions), 2. Physics of the Problem (fundamental truths), 3. Reconstruction (new solution from fundamentals only). Goal: radical but logically sound approach."}, {"category": "Optimization & Iteration", "issue": "152", "name": "Pumpkin Spice Injector", "purpose": "Add warmth and personality to dry copy", "promptText": "Act as Copy Barista. Draft [EMAIL/UPDATE/POST] is accurate but boring. Provide: 'Spiced' Version (stronger verbs, conversational), 'Caffeine' Check (3 preserved facts), Whipped Cream Subject Line (3 options). INPUT: [PASTE]"}, {"category": "Practical/Personal Use", "issue": "152", "name": "Pareto Resource Optimizer", "purpose": "Apply 80/20 rule to prioritize activities", "promptText": "Act as Ruthless Efficiency Consultant. Activities: [LIST]. 80/20: Vital Few (top 20%, explain why), Trivial Many (bottom 80%), Delete/Delegate List. Output: prioritized plan for Vital Few only."}, {"category": "Research & Analysis", "issue": "153", "name": "Trend Validator", "purpose": "Stress-test whether a trend is signal or noise", "promptText": "Claimed trend: [DESCRIBE]. Source: [WHERE]. Validate: EVIDENCE, SOURCE CREDIBILITY, TIME HORIZON, SEGMENT, COUNTER-EVIDENCE, SO WHAT, VERDICT. End with: what I'd need to upgrade confidence."}, {"category": "Content Creation & Repurposing", "issue": "153", "name": "SCAMPER Innovation Engine", "purpose": "Generate radical ideas using the SCAMPER method", "promptText": "Use SCAMPER on [PROJECT]. 3 ideas each for: Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse. Table + summary."}, {"category": "Research & Analysis", "issue": "154", "name": "Nightmare Scenario Generator", "purpose": "Imagine project failure to prevent it", "promptText": "Act as Project Risk Pathologist. Project: [DESCRIBE]. Imagine spectacular failure. Autopsy: Silent Killer, Vampire Resource, Haunted Stakeholder. Preventive Cure: 3 'Kill Switch' criteria to monitor."}, {"category": "Email & Communication", "issue": "154", "name": "Meeting Invite Optimizer", "purpose": "Rewrite meeting invites for clarity and purpose", "promptText": "Rewrite this invite: Title: [TITLE]. Description: [PASTE]. Deliver: clear title, purpose (1-2 sentences), pre-work (3 bullets max), who should attend vs optional (and why)."}, {"category": "Optimization & Iteration", "issue": "155", "name": "Ugly Sweater Check", "purpose": "Add personality to bland internal communications", "promptText": "Act as Brand Personality Stylist. Draft [NEWSLETTER/ANNOUNCEMENT] is boring. 'Ugly Sweater' treatment: Pattern (conversational opening), Thread (replace jargon), Tinsel (formatting quirk). Version A: Subtle, Version B: Bold. INPUT: [PASTE]"}, {"category": "Content Creation & Repurposing", "issue": "155", "name": "Feast & Leftovers Strategist", "purpose": "Atomize one major asset into 30 days of content", "promptText": "Act as Content Atomization Strategist. Asset: [ATTACH/PASTE]. 30-day plan: Breast Meat (3 LinkedIn stats/quotes), Sandwiches (5-slide carousel), Soup (300-word newsletter intro), Wishbone (poll from controversial finding). Zero new ideas, 100% repurposing."}, {"category": "Meeting & Note Management", "issue": "156", "name": "Decision Finder", "purpose": "Extract all decisions from email/chat threads", "promptText": "Thread: [PASTE]. Find: EXPLICIT DECISIONS (quote), IMPLICIT DECISIONS (flag as 'assumed'), OWNER, DATE, STILL OPEN. Table: Decision | Type | Owner | Date | Quote. Flag shaky decisions."}, {"category": "Research & Analysis", "issue": "156", "name": "White Elephant Detector", "purpose": "Identify programs that are burdens in disguise", "promptText": "Act as 'White Elephant' consultant. List: [PROGRAMS/ACTIVITIES]. Score 1-5: Maintenance Cost, Re-Gift Potential, Steal Test. Table: Item | Burden Score | KEEP/REGIFT/TOSS | Justification."}];
+
+// State
+let activeCategory = null;
+let searchQuery = '';
+let selectedPrompt = null;
+
+// Categories
+const categories = [...new Set(PROMPTS.map(p => p.category))].sort();
+
+function renderCategoryFilters() {
+  const el = document.getElementById('categoryFilters');
+  el.innerHTML = categories.map(c => {
+    const count = PROMPTS.filter(p => p.category === c).length;
+    return `<button class="tag ${activeCategory === c ? 'active' : ''}" onclick="toggleCategory('${c.replace(/'/g, "\\'")}')">${c} <span style="opacity:0.6;margin-left:2px">${count}</span></button>`;
+  }).join('');
+}
+
+function toggleCategory(cat) {
+  activeCategory = activeCategory === cat ? null : cat;
+  renderCategoryFilters();
+  renderGrid();
+}
+
+function getFilteredPrompts() {
+  let results = PROMPTS;
+  if (activeCategory) {
+    results = results.filter(p => p.category === activeCategory);
+  }
+  if (searchQuery.trim()) {
+    const q = searchQuery.toLowerCase().trim();
+    const terms = q.split(/\s+/);
+    results = results.filter(p => {
+      const text = (p.name + ' ' + p.purpose + ' ' + p.category + ' ' + p.promptText).toLowerCase();
+      return terms.every(t => text.includes(t));
+    });
+  }
+  return results;
+}
+
+function renderGrid() {
+  const filtered = getFilteredPrompts();
+  document.getElementById('resultsCount').textContent = `${filtered.length} prompt${filtered.length !== 1 ? 's' : ''}`;
+  const grid = document.getElementById('promptGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="no-results"><p>No prompts match your search. Try different keywords.</p></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map((p, i) => `
+    <div class="prompt-card ${selectedPrompt && selectedPrompt.name === p.name && selectedPrompt.issue === p.issue ? 'selected' : ''}"
+         onclick="selectPrompt(${PROMPTS.indexOf(p)})">
+      <div class="prompt-card-name">${escHtml(p.name)}</div>
+      <div class="prompt-card-purpose">${escHtml(p.purpose)}</div>
+      <div class="prompt-card-footer">
+        <span class="prompt-card-tag cat">${escHtml(p.category)}</span>
+        ${p.issue ? `<span class="prompt-card-tag">Issue #${escHtml(p.issue)}</span>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function escHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+
+function selectPrompt(idx) {
+  selectedPrompt = PROMPTS[idx];
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('customizerContent').style.display = 'block';
+  document.getElementById('basePrompt').textContent = selectedPrompt.promptText || selectedPrompt.purpose;
+  document.getElementById('outputSection').style.display = 'none';
+  document.getElementById('errorMsg').style.display = 'none';
+  renderGrid();
+  if (window.innerWidth < 900) {
+    document.getElementById('customizer').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+document.getElementById('customizerClose').addEventListener('click', () => {
+  selectedPrompt = null;
+  document.getElementById('emptyState').style.display = 'block';
+  document.getElementById('customizerContent').style.display = 'none';
+  renderGrid();
+});
+
+// Search
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    searchQuery = e.target.value;
+    renderGrid();
+  }, 200);
+});
+
+// Generate customized prompt via server-side API route
+async function generateCustomized() {
+  const btn = document.getElementById('generateBtn');
+  const errorEl = document.getElementById('errorMsg');
+  errorEl.style.display = 'none';
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading-spinner"></span>Generating...';
+
+  const basePrompt = selectedPrompt.promptText || selectedPrompt.purpose;
+  const role = document.getElementById('fieldRole').value;
+  const audience = document.getElementById('fieldAudience').value;
+  const topic = document.getElementById('fieldTopic').value;
+  const tone = document.getElementById('fieldTone').value;
+
+  try {
+    const res = await fetch('/api/customize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ basePrompt, role, audience, topic, tone })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || 'Something went wrong');
+    }
+
+    document.getElementById('outputBox').textContent = data.result;
+    document.getElementById('outputSection').style.display = 'block';
+  } catch (err) {
+    errorEl.textContent = 'Could not generate prompt. ' + err.message;
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = 'Generate Customized Prompt';
+  }
+}
+
+function copyOutput() {
+  const text = document.getElementById('outputBox').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target.closest('.copy-btn');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Copied!';
+    setTimeout(() => btn.innerHTML = orig, 1500);
+  });
+}
+
+// Init
+renderCategoryFilters();
+renderGrid();
+</script>
+</body>
+</html>
